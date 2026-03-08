@@ -1,40 +1,46 @@
 import { useEffect, useState } from "react";
 
+const STORAGE_KEY = "notes";
+const LEGACY_STORAGE_KEY = "users";
+
 export const useNotes = () => {
   const [notes, setNotes] = useState([]);
   const [editId, setEditId] = useState(null);
 
-  
   useEffect(() => {
-    const saved = JSON.parse(localStorage.getItem("users")) || [];
-    setNotes(saved);
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(LEGACY_STORAGE_KEY);
+      const saved = raw ? JSON.parse(raw) : [];
+      setNotes(Array.isArray(saved) ? saved : []);
+    } catch {
+      setNotes([]);
+    }
   }, []);
 
- 
   useEffect(() => {
-    localStorage.setItem("users", JSON.stringify(notes));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
   }, [notes]);
 
- const addNote = (name) => {
-   const now = new Date();
-   const formattedTime = `${now.toLocaleDateString()} ${now.getHours()}:${String(now.getMinutes()).padStart(2, "0")}`;
+  const addNote = (name) => {
+    const now = new Date();
+    const formattedTime = `${now.toLocaleDateString()} ${now.getHours()}:${String(now.getMinutes()).padStart(2, "0")}`;
 
-   const newNote = {
-     id: Date.now(),
-     name,
-     createdAt: formattedTime,
-   };
-   setNotes([newNote, ...notes]);
- };
+    const newNote = {
+      id: Date.now(),
+      name,
+      createdAt: formattedTime,
+    };
+    setNotes((prev) => [newNote, ...prev]);
+  };
 
 
   const updateNote = (id, name) => {
-    setNotes(notes.map((n) => (n.id === id ? { ...n, name } : n)));
+    setNotes((prev) => prev.map((n) => (n.id === id ? { ...n, name } : n)));
     setEditId(null);
   };
 
   const deleteNote = (id) => {
-    setNotes(notes.filter((n) => n.id !== id));
+    setNotes((prev) => prev.filter((n) => n.id !== id));
   };
 
   return { notes, editId, setEditId, addNote, updateNote, deleteNote };

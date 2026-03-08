@@ -1,1 +1,67 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap");
 @import "tailwindcss";
+
+:root {
+  --bg-deep: #081218;
+  --bg-mid: #0f1d26;
+  --line-soft: rgba(157, 255, 224, 0.15);
+  --text-main: #e5fff3;
+  --text-muted: #91afa2;
+  --accent: #34d399;
+  --accent-strong: #14b8a6;
+  --danger: #fb7185;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text-main);
+  font-family: "Outfit", "Segoe UI", "Trebuchet MS", sans-serif;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(52, 211, 153, 0.22), transparent 38%),
+    radial-gradient(circle at 85% 12%, rgba(20, 184, 166, 0.2), transparent 32%),
+    linear-gradient(150deg, var(--bg-deep), var(--bg-mid));
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Space Grotesk", "Verdana", sans-serif;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.soft-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(120, 169, 154, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(120, 169, 154, 0.08) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(circle at center, black 45%, transparent 100%);
+  pointer-events: none;
+}
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: fadeUp 520ms ease forwards;
+}
+
+.fade-up-delay {
+  animation-delay: 120ms;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
